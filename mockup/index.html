@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Printable Studio — vqf-dp-maker Mockup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Fraunces:opsz,wght@9..40,400;9..40,600&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/frames.css" />
+  <link rel="stylesheet" href="styles/studio.css" />
+</head>
+<body>
+  <div class="press-marks-overlay" aria-hidden="true">
+    <div class="reg-target"></div>
+  </div>
+
+  <div class="studio-shell">
+    <!-- TOP MASTHEAD BAR -->
+    <header class="masthead">
+      <div class="masthead-brand">
+        <div class="brand-mark-wrap">
+          <span class="brand-mark-ghost" aria-hidden="true">PRINTABLE STUDIO</span>
+          <span class="brand-mark">PRINTABLE STUDIO</span>
+        </div>
+        <span class="edition-badge">ED.01 · MOCKUP</span>
+      </div>
+
+      <div class="doc-title-wrap">
+        <label class="mono-label" for="doc-title-input">DOC</label>
+        <input id="doc-title-input" class="doc-title-input" type="text" value="Zine &amp; Planner Riso Edition" aria-label="Judul Dokumen" />
+      </div>
+
+      <div class="masthead-actions">
+        <button id="btn-quick-ai" class="btn-mono" type="button" title="Buka Generator AI Brief">AI Brief</button>
+        <button id="btn-blank-doc" class="btn-mono" type="button" title="Mulai dengan 1 halaman A4 kosong">Blank A4</button>
+        <button id="btn-reset-demo" class="btn-mono" type="button" title="Kembalikan contoh awal">Reset Demo</button>
+
+        <div class="zoom-group" aria-label="Kontrol Zoom Kanvas">
+          <button id="btn-zoom-out" class="btn-mono" type="button" aria-label="Perkecil">−</button>
+          <span id="zoom-readout" class="zoom-readout">65%</span>
+          <button id="btn-zoom-in" class="btn-mono" type="button" aria-label="Perbesar">+</button>
+          <button id="btn-zoom-fit" class="btn-mono" type="button">Fit</button>
+        </div>
+
+        <button id="btn-export-pdf" class="btn-accent" type="button">Export 1 PDF →</button>
+      </div>
+    </header>
+
+    <!-- 3-PANEL STUDIO WORKSPACE -->
+    <div class="workspace">
+      <!-- LEFT PANEL: AI BRIEF, TEXT BLOCKS, 3D STUDIO -->
+      <aside class="panel-left" aria-label="Panel Aset dan Generator">
+        <div class="panel-tabs" role="tablist">
+          <button class="tab-btn is-active" data-tab="three" type="button" role="tab">3D Studio</button>
+          <button class="tab-btn" data-tab="blocks" type="button" role="tab">Blocks</button>
+          <button class="tab-btn" data-tab="ai" type="button" role="tab">AI Brief</button>
+        </div>
+
+        <div class="panel-scroll">
+          <!-- TAB: 3D STUDIO (THREE.JS) -->
+          <section class="tab-pane" data-pane="three">
+            <div class="section-block">
+              <div class="section-heading">
+                <h2>Three.js 3D Asset Lab</h2>
+                <span id="three-spin-state" class="mono-label">Spin: ON</span>
+              </div>
+              <p class="helper-note">Putar objek 3D langsung di viewport, pilih tinta &amp; gaya cetak, lalu <strong>Stamp</strong> atau <strong>Drag &amp; Drop</strong> ke lembar A4.</p>
+
+              <div class="three-viewport-wrap" id="three-viewport-wrap">
+                <canvas id="three-canvas" width="400" height="400"></canvas>
+                <span id="three-status" class="three-status-pill">INIT...</span>
+              </div>
+
+              <div id="three-drag-source" class="three-drag-handle" draggable="true" title="Seret ke kanvas A4">
+                <span>⋮⋮ Drag 3D Snapshot ke Kanvas A4</span>
+              </div>
+
+              <div class="grid-2" style="margin-top: 8px;">
+                <button id="btn-stamp-3d" class="btn-accent" type="button">Stamp to Page</button>
+                <button id="btn-toggle-spin" class="btn-mono" type="button">Toggle Spin</button>
+              </div>
+            </div>
+
+            <div class="section-block">
+              <div class="section-heading">
+                <h2>Geometri 3D</h2>
+              </div>
+              <div class="chip-grid" id="three-shape-grid">
+                <button class="chip-btn is-active" data-shape="torusKnot" type="button">Torus Knot</button>
+                <button class="chip-btn" data-shape="icosahedron" type="button">Icosa</button>
+                <button class="chip-btn" data-shape="octahedron" type="button">Octa</button>
+                <button class="chip-btn" data-shape="box" type="button">Prism</button>
+                <button class="chip-btn" data-shape="torus" type="button">Ring</button>
+                <button class="chip-btn" data-shape="cone" type="button">Cone</button>
+              </div>
+            </div>
+
+            <div class="section-block">
+              <div class="section-heading">
+                <h2>Tinta &amp; Material</h2>
+              </div>
+              <div class="chip-grid" id="three-color-grid" style="margin-bottom: 8px;">
+                <button class="chip-btn is-active" data-color="#c83e2b" type="button">Riso Red</button>
+                <button class="chip-btn" data-color="#2d8a8e" type="button">Mineral Teal</button>
+                <button class="chip-btn" data-color="#3a332c" type="button">Oxide Ink</button>
+                <button class="chip-btn" data-color="#b88428" type="button">Ochre</button>
+              </div>
+              <div class="chip-grid" id="three-mat-grid">
+                <button class="chip-btn is-active" data-mat="standard" type="button">Standard</button>
+                <button class="chip-btn" data-mat="wireframe" type="button">Wireframe</button>
+                <button class="chip-btn" data-mat="flat" type="button">Flat Risograph</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB: EDITORIAL BLOCKS -->
+          <section class="tab-pane" data-pane="blocks" hidden>
+            <div class="section-block">
+              <div class="section-heading">
+                <h2>Editorial Text Blocks</h2>
+              </div>
+              <p class="helper-note">Klik untuk menambah ke halaman aktif, atau <strong>Drag &amp; Drop</strong> ke posisi target di kanvas A4.</p>
+              <div style="display: flex; flex-direction: column; gap: 8px;" id="blocks-catalog">
+                <button class="block-card" draggable="true" data-block="slab" type="button">
+                  <span class="block-card-title">SLAB HEADLINE</span>
+                  <span class="block-card-meta">Big Shoulders Display · Off-Register Ghost</span>
+                </button>
+                <button class="block-card" draggable="true" data-block="title" type="button">
+                  <span class="block-card-title">Section Heading</span>
+                  <span class="block-card-meta">Big Shoulders 700 · Uppercase</span>
+                </button>
+                <button class="block-card" draggable="true" data-block="body" type="button">
+                  <span class="block-card-meta" style="font-family: var(--font-body); font-size: 0.9rem; color: var(--color-ink);">Editorial Gloss Paragraph</span>
+                  <span class="block-card-meta">Fraunces Serif · Lede &amp; Notes</span>
+                </button>
+                <button class="block-card" draggable="true" data-block="mono" type="button">
+                  <span class="block-card-meta" style="color: var(--color-accent-deep); font-weight: 600;">MONO LABEL / METADATA</span>
+                  <span class="block-card-meta">Spline Sans Mono · Edition &amp; Tags</span>
+                </button>
+                <button class="block-card" draggable="true" data-block="checklist" type="button">
+                  <span class="block-card-title">Planner Checklist Box</span>
+                  <span class="block-card-meta">Mono Task List · Printable Ready</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB: AI BRIEF GENERATOR (MOCK) -->
+          <section class="tab-pane" data-pane="ai" hidden>
+            <div class="section-block">
+              <div class="section-heading">
+                <h2>Hybrid AI Brief (Mock)</h2>
+                <span class="mono-label">SIMULASI</span>
+              </div>
+              <p class="helper-note">Simulasikan alur <em>vqf-website-factory</em> versi produk digital: isi brief untuk membentuk draf multi-halaman A4 siap edit.</p>
+
+              <div class="field-group">
+                <label class="mono-label" for="ai-topic">Topik Produk Digital</label>
+                <textarea id="ai-topic" class="field-textarea" placeholder="Contoh: Studio Repair Workshop &amp; Weekly Maker Planner">Weekly Maker Planner &amp; Studio Zine</textarea>
+              </div>
+
+              <div class="field-group">
+                <label class="mono-label" for="ai-type">Jenis Produk</label>
+                <select id="ai-type" class="field-select">
+                  <option value="planner">Weekly Planner &amp; Checklist</option>
+                  <option value="zine">Editorial Zine / Booklet</option>
+                  <option value="poster">Workshop Poster Series</option>
+                  <option value="workbook">Creator Digital Workbook</option>
+                </select>
+              </div>
+
+              <div class="grid-2">
+                <div class="field-group">
+                  <label class="mono-label" for="ai-pages">Jml Halaman</label>
+                  <select id="ai-pages" class="field-select">
+                    <option value="2">2 Halaman</option>
+                    <option value="3" selected>3 Halaman</option>
+                    <option value="4">4 Halaman</option>
+                    <option value="6">6 Halaman</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="mono-label" for="ai-orient">Orientasi</label>
+                  <select id="ai-orient" class="field-select">
+                    <option value="mixed">Campuran (P + L)</option>
+                    <option value="portrait">Semua Portrait</option>
+                    <option value="landscape">Semua Landscape</option>
+                  </select>
+                </div>
+              </div>
+
+              <button id="btn-run-ai-brief" class="btn-accent" type="button" style="width: 100%; margin-top: 6px;">
+                Generate Draf Multi-Halaman →
+              </button>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <!-- CENTER PANEL: A4 CANVAS STAGE -->
+      <main class="canvas-stage" id="canvas-stage" aria-label="Area Kerja Kanvas A4">
+        <div class="stage-hud">
+          <span id="hud-page-info">PAGE 1 OF 2 · A4 PORTRAIT (210×297MM)</span>
+          <span>DBL-CLICK TEKS UNTUK EDIT · DRAG UNTUK GESER · DEL UNTUK HAPUS</span>
+        </div>
+
+        <div class="a4-zoom-shell" id="a4-zoom-shell">
+          <div class="a4-sheet is-portrait" id="a4-sheet">
+            <div class="a4-elements-layer" id="a4-elements-layer"></div>
+            <div class="a4-frame-layer frame-poster-slab" id="a4-frame-layer"></div>
+          </div>
+        </div>
+      </main>
+
+      <!-- RIGHT PANEL: PAGE & ELEMENT INSPECTOR -->
+      <aside class="panel-right" aria-label="Inspektur Halaman dan Elemen">
+        <div class="panel-right-header">Inspector · Page &amp; Element</div>
+        <div class="panel-scroll">
+          <!-- Page Orientation -->
+          <section class="section-block">
+            <div class="section-heading">
+              <h2>Ukuran &amp; Orientasi A4</h2>
+              <span id="insp-mm-label" class="mono-label">210×297mm</span>
+            </div>
+            <div class="grid-2">
+              <button id="btn-orient-portrait" class="btn-mono is-active" type="button">Portrait</button>
+              <button id="btn-orient-landscape" class="btn-mono" type="button">Landscape</button>
+            </div>
+          </section>
+
+          <!-- CSS Frame Template -->
+          <section class="section-block">
+            <div class="section-heading">
+              <h2>CSS Frame Template</h2>
+              <span class="mono-label">CSS-ONLY</span>
+            </div>
+            <div class="frame-grid" id="frame-preset-grid">
+              <button class="frame-preset-btn" data-frame="none" type="button">
+                <span class="frame-mini-preview" data-frame="none"></span>
+                <span class="frame-preset-name">None</span>
+              </button>
+              <button class="frame-preset-btn" data-frame="riso-double" type="button">
+                <span class="frame-mini-preview" data-frame="riso-double"></span>
+                <span class="frame-preset-name">Riso Double</span>
+              </button>
+              <button class="frame-preset-btn" data-frame="crop-marks" type="button">
+                <span class="frame-mini-preview" data-frame="crop-marks"></span>
+                <span class="frame-preset-name">Crop Marks</span>
+              </button>
+              <button class="frame-preset-btn" data-frame="hairline-editorial" type="button">
+                <span class="frame-mini-preview" data-frame="hairline-editorial"></span>
+                <span class="frame-preset-name">Hairline</span>
+              </button>
+              <button class="frame-preset-btn is-active" data-frame="poster-slab" type="button">
+                <span class="frame-mini-preview" data-frame="poster-slab"></span>
+                <span class="frame-preset-name">Poster Slab</span>
+              </button>
+              <button class="frame-preset-btn" data-frame="broadsheet-columns" type="button">
+                <span class="frame-mini-preview" data-frame="broadsheet-columns"></span>
+                <span class="frame-preset-name">Broadsheet</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Page Background Color -->
+          <section class="section-block">
+            <div class="section-heading">
+              <h2>Page Background Color</h2>
+            </div>
+            <div class="swatch-grid" id="bg-swatch-grid">
+              <button class="swatch-btn" data-bg="oklch(94% 0.012 85)" style="background: oklch(94% 0.012 85);" title="Warm Bone" type="button"></button>
+              <button class="swatch-btn" data-bg="oklch(90% 0.016 80)" style="background: oklch(90% 0.016 80);" title="Newsprint 2" type="button"></button>
+              <button class="swatch-btn" data-bg="oklch(85% 0.022 78)" style="background: oklch(85% 0.022 78);" title="Kraft Tape" type="button"></button>
+              <button class="swatch-btn" data-bg="oklch(93% 0.028 195)" style="background: oklch(93% 0.028 195);" title="Mist Teal" type="button"></button>
+              <button class="swatch-btn" data-bg="oklch(93% 0.032 35)" style="background: oklch(93% 0.032 35);" title="Soft Riso Blush" type="button"></button>
+              <button class="swatch-btn" data-bg="oklch(24% 0.018 65)" style="background: oklch(24% 0.018 65);" title="Oxidised Ink Dark" type="button"></button>
+            </div>
+            <div class="color-picker-row">
+              <input id="bg-color-picker" class="color-picker-input" type="color" value="#efeae0" aria-label="Pilih warna latar kustom" />
+              <input id="bg-color-text" class="field-input" type="text" value="oklch(94% 0.012 85)" aria-label="Nilai CSS background" />
+            </div>
+            <button id="btn-apply-all-pages" class="btn-mono" type="button" style="width: 100%; margin-top: 8px;">
+              Apply Frame &amp; Bg to All Pages
+            </button>
+          </section>
+
+          <!-- Selected Element Properties -->
+          <section class="section-block" id="el-inspector-section">
+            <div class="section-heading">
+              <h2>Elemen Terpilih</h2>
+              <span id="el-type-badge" class="mono-label">NONE</span>
+            </div>
+
+            <div id="el-none-msg">
+              <p class="helper-note">Klik elemen di kanvas A4 untuk mengubah ukuran, warna, tipografi, atau urutan layer.</p>
+            </div>
+
+            <div id="el-controls" hidden>
+              <div id="el-text-controls">
+                <div class="field-group">
+                  <label class="mono-label" for="el-font-select">Font</label>
+                  <select id="el-font-select" class="field-select">
+                    <option value="display">Big Shoulders Display</option>
+                    <option value="body">Fraunces Editorial</option>
+                    <option value="mono">Spline Sans Mono</option>
+                  </select>
+                </div>
+                <div class="grid-2">
+                  <div class="field-group">
+                    <label class="mono-label" for="el-fontsize-input">Size (px)</label>
+                    <input id="el-fontsize-input" class="field-input" type="number" min="10" max="180" value="48" />
+                  </div>
+                  <div class="field-group">
+                    <label class="mono-label" for="el-color-input">Tinta</label>
+                    <input id="el-color-input" class="color-picker-input" style="width: 100%; height: 31px;" type="color" value="#24201b" />
+                  </div>
+                </div>
+                <div class="grid-2" style="margin-bottom: 8px;">
+                  <button id="btn-el-ghost" class="btn-mono" type="button">Riso Ghost</button>
+                  <button id="btn-el-upper" class="btn-mono" type="button">Uppercase</button>
+                </div>
+              </div>
+
+              <div id="el-graphic-controls" hidden>
+                <div class="grid-2">
+                  <div class="field-group">
+                    <label class="mono-label" for="el-width-input">Lebar (px)</label>
+                    <input id="el-width-input" class="field-input" type="number" min="40" max="1000" value="220" />
+                  </div>
+                  <div class="field-group">
+                    <label class="mono-label" for="el-rotate-input">Rotasi (°)</label>
+                    <input id="el-rotate-input" class="field-input" type="number" min="-180" max="180" value="0" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid-2" style="margin-top: 6px;">
+                <button id="btn-el-forward" class="btn-mono" type="button">Bring Front</button>
+                <button id="btn-el-backward" class="btn-mono" type="button">Send Back</button>
+                <button id="btn-el-duplicate" class="btn-mono" type="button">Duplicate</button>
+                <button id="btn-el-delete" class="btn-mono" type="button" style="color: var(--color-accent-deep); border-color: var(--color-accent-deep);">Delete</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </aside>
+    </div>
+
+    <!-- BOTTOM MULTI-PAGE STRIP -->
+    <footer class="page-strip-bar" aria-label="Manajemen Multi-Halaman">
+      <div class="page-cards-list" id="page-cards-list"></div>
+
+      <div class="page-strip-actions">
+        <button id="btn-add-portrait" class="btn-mono" type="button">+ A4 Portrait</button>
+        <button id="btn-add-landscape" class="btn-mono" type="button">+ A4 Landscape</button>
+        <button id="btn-dup-page" class="btn-mono" type="button">Duplicate</button>
+        <button id="btn-move-left" class="btn-mono" type="button" title="Geser kiri">◀</button>
+        <button id="btn-move-right" class="btn-mono" type="button" title="Geser kanan">▶</button>
+        <button id="btn-del-page" class="btn-mono" type="button" style="color: var(--color-accent-deep);">Del Page</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- HIDDEN PRINT STAGE FOR UNIFIED MULTI-PAGE 1 PDF EXPORT -->
+  <div id="print-stage" aria-hidden="true"></div>
+  <div id="studio-toast" class="studio-toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

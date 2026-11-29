@@ -1,0 +1,202 @@
+/* ==========================================================================
+   CSS-Only Page Frame Templates (Vector-Sharp in Browser & PDF Print)
+   ========================================================================== */
+
+.a4-frame-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.frame-none {
+  display: none;
+}
+
+.frame-riso-double {
+  inset: 14mm;
+  border: 4px double var(--color-ink);
+}
+
+.frame-riso-double::before {
+  content: "";
+  position: absolute;
+  inset: 3mm;
+  border: 1px solid oklch(58% 0.205 32 / 0.45);
+}
+
+.frame-riso-double::after {
+  content: "PASS 01 · INK // PASS 02 · RISO";
+  position: absolute;
+  right: 4mm;
+  bottom: -4.5mm;
+  padding: 0 4px;
+  font-family: var(--font-mono);
+  font-size: 7pt;
+  letter-spacing: 0.1em;
+  color: var(--color-ink-mute);
+}
+
+.frame-crop-marks {
+  inset: 10mm;
+  background-image:
+    linear-gradient(var(--color-ink), var(--color-ink)),
+    linear-gradient(var(--color-ink), var(--color-ink)),
+    linear-gradient(var(--color-ink), var(--color-ink)),
+    linear-gradient(var(--color-ink), var(--color-ink)),
+    linear-gradient(var(--color-ink), var(--color-ink)),
+    linear-gradient(var(--color-ink), var(--color-ink)),
+    linear-gradient(var(--color-ink), var(--color-ink)),
+    linear-gradient(var(--color-ink), var(--color-ink));
+  background-size:
+    12mm 1.5px, 1.5px 12mm,
+    12mm 1.5px, 1.5px 12mm,
+    12mm 1.5px, 1.5px 12mm,
+    12mm 1.5px, 1.5px 12mm;
+  background-position:
+    left top, left top,
+    right top, right top,
+    left bottom, left bottom,
+    right bottom, right bottom;
+  background-repeat: no-repeat;
+}
+
+.frame-crop-marks::before {
+  content: "";
+  position: absolute;
+  inset: 5mm;
+  border: 1px dashed oklch(48% 0.020 60 / 0.45);
+}
+
+.frame-hairline-editorial {
+  inset: 12mm;
+  border: 1px solid var(--color-rule);
+}
+
+.frame-hairline-editorial::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  border-top: 3px solid var(--color-ink);
+}
+
+.frame-hairline-editorial::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-bottom: 3px solid var(--color-ink);
+}
+
+.frame-poster-slab {
+  inset: 10mm;
+  border: 3px solid var(--color-ink);
+}
+
+.frame-poster-slab::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 2px solid oklch(58% 0.205 32 / 0.55);
+  transform: translate(5px, 5px);
+}
+
+.frame-poster-slab::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 1.5px solid oklch(56% 0.095 205 / 0.48);
+  transform: translate(-4px, -4px);
+}
+
+.frame-broadsheet-columns {
+  inset: 11mm;
+  border-top: 4px double var(--color-ink);
+  border-bottom: 4px double var(--color-ink);
+  border-left: 1px solid var(--color-hairline);
+  border-right: 1px solid var(--color-hairline);
+}
+
+.frame-broadsheet-columns::before {
+  content: "";
+  position: absolute;
+  top: 4mm;
+  bottom: 4mm;
+  left: 50%;
+  border-left: 1px dotted oklch(48% 0.020 60 / 0.32);
+}
+
+.frame-broadsheet-columns::after {
+  content: "⊕ REG. OK";
+  position: absolute;
+  left: 3mm;
+  bottom: 2.5mm;
+  font-family: var(--font-mono);
+  font-size: 6.5pt;
+  letter-spacing: 0.08em;
+  color: var(--color-teal);
+}
+
+/* ==========================================================================
+   Multi-Page A4 Print Rules
+   ========================================================================== */
+
+@page {
+  margin: 0;
+}
+
+@page a4-portrait {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@page a4-landscape {
+  size: A4 landscape;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  body::before,
+  body::after,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-page {
+    position: relative;
+    overflow: hidden;
+    break-after: page;
+    page-break-after: always;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .print-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .print-page.is-portrait {
+    width: 210mm;
+    height: 297mm;
+    page: a4-portrait;
+  }
+
+  .print-page.is-landscape {
+    width: 297mm;
+    height: 210mm;
+    page: a4-landscape;
+  }
+}

@@ -1,0 +1,78 @@
+:root {
+  /* Paper Tones (OKLCH Warm Bone Newsprint — never pure white) */
+  --color-paper: oklch(94% 0.012 85);
+  --color-paper-2: oklch(90% 0.016 80);
+  --color-paper-3: oklch(85% 0.022 78);
+  --color-paper-4: oklch(80% 0.026 76);
+
+  /* Ink Tones (OKLCH Oxidised Iron — never pure black) */
+  --color-ink: oklch(24% 0.018 65);
+  --color-ink-2: oklch(34% 0.016 60);
+  --color-ink-mute: oklch(48% 0.020 60);
+  --color-rule: oklch(40% 0.020 62);
+  --color-hairline: oklch(72% 0.020 78);
+
+  /* Accents — Riso Vermilion & Mineral Teal */
+  --color-accent: oklch(58% 0.205 32);
+  --color-accent-deep: oklch(52% 0.200 32);
+  --color-accent-btn: oklch(50% 0.205 32);
+  --color-accent-ink: oklch(96% 0.012 85);
+  --color-teal: oklch(56% 0.095 205);
+
+  /* Texture Inks */
+  --dot-ink: oklch(24% 0.018 65 / 0.06);
+  --grain-ink: oklch(24% 0.018 65 / 0.045);
+
+  /* Typography */
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', system-ui, sans-serif;
+  --font-body: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-mono: 'Spline Sans Mono', ui-monospace, 'Courier New', monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.25rem;
+
+  /* Line Heights */
+  --lh-slab: 1.0;
+  --lh-tight: 1.02;
+  --lh-body: 1.62;
+
+  /* Spacing Scale (4px base) */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+
+  /* Press Rules & Flat Printed Sheet Geometry */
+  --rule-hair: 1px solid var(--color-hairline);
+  --rule-press: 2px solid var(--color-rule);
+  --rule-ink: 3px solid var(--color-ink);
+  --rule-double: 4px double var(--color-ink);
+  --radius-flat: 2px;
+
+  /* A4 Logical Canvas Dimensions (96dpi ratio ~ 210mm x 297mm) */
+  --a4-short: 794px;
+  --a4-long: 1123px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--color-accent-btn);
+  color: var(--color-accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-deep);
+  outline-offset: 3px;
+}

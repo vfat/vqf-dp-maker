@@ -1,0 +1,14 @@
+node_modules/
+.svelte-kit/
+build/
+.env
+.env.*
+!.env.example
+storage/*.db
+storage/*.db-shm
+storage/*.db-wal
+storage/assets/*
+!storage/assets/.gitkeep
+storage/exports/*
+!storage/exports/.gitkeep
+*.log
